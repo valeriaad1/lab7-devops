@@ -1,0 +1,30 @@
+name: Regression test
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDM
+        run: pip install pdm
+
+      - name: Install dependencies
+        working-directory: backend
+        run: pdm install
+
+      - name: Run regression tests
+        working-directory: backend
+        run: pdm run pytest tests/test_user.py -v
