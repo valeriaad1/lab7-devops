@@ -60,7 +60,7 @@ async def create_user(data: CreateUser):
         db.commit()
         user_id = user.id
 
-    return user_id
+    return 0
 
 
 @router.put(
